@@ -276,6 +276,9 @@ body.scrolled .hero-photo { opacity: 0; }
     padding-left: 12px;
     border-left: 1px solid var(--border);
 }
+.cert-item-wide {
+    grid-column: span 2;
+}
 .cert-name {
     font-size: 0.9rem;
     font-weight: 600;
@@ -532,6 +535,7 @@ footer { text-align: center; padding: 30px; border-top: 1px solid var(--border);
     
     .stats-strip { grid-template-columns: 1fr; margin-top: -20px; }
     .certs-grid { grid-template-columns: 1fr; }
+    .cert-item-wide { grid-column: span 1; }
     .field-grid { grid-template-columns: 1fr; }
     .project-grid { grid-template-columns: 1fr; }
     .field-log-row { flex-direction: column; align-items: flex-start; gap: 14px; }
