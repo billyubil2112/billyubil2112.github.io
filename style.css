@@ -254,7 +254,7 @@ body.scrolled .hero-photo { opacity: 0; }
 }
 .projects-section.photo-on .projects-bg { opacity: 1; }
 .category-title { font-size: 22px; margin-bottom: 25px; color: var(--text-primary); border-left: 4px solid var(--text-secondary); padding-left: 15px; font-family: var(--font-heading); }
-.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; }
 .project-card { 
     background: var(--bg-card); 
     border-radius: 0; /* Sharp edges */
@@ -320,6 +320,7 @@ footer { text-align: center; padding: 30px; border-top: 1px solid var(--border);
     .btn { padding: 10px 14px; font-size: 0.85rem; text-align: center; }
     
     .stats-strip { grid-template-columns: 1fr; margin-top: -20px; }
+    .project-grid { grid-template-columns: 1fr; }
     section { padding-top: 80px; }
     .hero { padding: 0 6%; }
     .hero-content { width: 100%; }
