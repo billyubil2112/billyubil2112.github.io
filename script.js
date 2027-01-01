@@ -93,7 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
             items: [
                 {
                     src: "photos/mill-bearing-pm.jpg",
-                    short: "Bearing inspection & greasing (full PPE)",
+                    short: "Bearing inspection & greasing",
                     caption: "Routine preventive maintenance: bearing inspection and greasing on an industrial centrifugal blower at Borneo Samudera Palm Oil Mill."
                 },
                 {
