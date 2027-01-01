@@ -138,9 +138,17 @@
 
         <div class="field-grid">
             <article class="project-card fade-in">
-                <div class="card-photo card-photo-solar">
-                    <span class="photo-index">01 / SITE WORK</span>
+                <div class="card-photo card-gallery" data-gallery="solar">
+                    <img src="photos/solar-array-wide.jpg" alt="Ground-mounted off-grid Solar PV array installed for a rural health clinic" loading="lazy" />
+                    <span class="photo-index">01 / SOLAR PV</span>
+                    <span class="photo-count">1 / 4</span>
+                    <button type="button" class="photo-nav photo-prev" aria-label="Previous Solar PV photo">&#8249;</button>
+                    <button type="button" class="photo-nav photo-next" aria-label="Next Solar PV photo">&#8250;</button>
                     <div class="photo-fade" aria-hidden="true"></div>
+                    <div class="photo-caption-bar">
+                        <span class="photo-caption">Rural off-grid PV array installation</span>
+                        <span class="photo-zoom-hint">[+] Zoom</span>
+                    </div>
                 </div>
                 <div class="card-content">
                     <div class="card-org">EK Jaya Sdn Bhd &middot; 2024</div>
@@ -155,9 +163,17 @@
             </article>
 
             <article class="project-card fade-in">
-                <div class="card-photo card-photo-mill">
+                <div class="card-photo card-gallery" data-gallery="mill">
+                    <img src="photos/mill-bearing-pm.jpg" alt="Bearing inspection and greasing on an industrial centrifugal blower" loading="lazy" />
                     <span class="photo-index">02 / PLANT PM</span>
+                    <span class="photo-count">1 / 3</span>
+                    <button type="button" class="photo-nav photo-prev" aria-label="Previous Palm Oil Mill photo">&#8249;</button>
+                    <button type="button" class="photo-nav photo-next" aria-label="Next Palm Oil Mill photo">&#8250;</button>
                     <div class="photo-fade" aria-hidden="true"></div>
+                    <div class="photo-caption-bar">
+                        <span class="photo-caption">Bearing inspection &amp; greasing</span>
+                        <span class="photo-zoom-hint">[+] Zoom</span>
+                    </div>
                 </div>
                 <div class="card-content">
                     <div class="card-org">Borneo Samudera &middot; 2023–2024</div>
@@ -172,17 +188,26 @@
             </article>
 
             <article class="project-card fade-in">
-                <div class="card-photo card-photo-iot">
+                <div class="card-photo card-gallery" data-gallery="iot">
+                    <img src="photos/iot-esp32-circuit.jpg" alt="Powered ESP32 microcontroller wired to LM324 op-amp circuit on breadboard" loading="lazy" />
                     <span class="photo-index">03 / UTM LAB</span>
+                    <span class="photo-count">1 / 5</span>
+                    <button type="button" class="photo-nav photo-prev" aria-label="Previous IoT project photo">&#8249;</button>
+                    <button type="button" class="photo-nav photo-next" aria-label="Next IoT project photo">&#8250;</button>
                     <div class="photo-fade" aria-hidden="true"></div>
+                    <div class="photo-caption-bar">
+                        <span class="photo-caption">ESP32 + LM324 breadboard circuit</span>
+                        <span class="photo-zoom-hint">[+] Zoom</span>
+                    </div>
                 </div>
                 <div class="card-content">
                     <div class="card-org">UTM Project Lead &middot; May 2025</div>
                     <h3>IoT Temperature Monitor (ESP32)</h3>
-                    <p>Led our instrumentation team to design, wire, and program an ESP32 wireless monitor with an LM35 sensor, LM324 op-amp IC, and Blynk readout. Verified continuity with a multimeter and calibrated against a reference thermometer.</p>
+                    <p>Led our instrumentation team to design, wire, and program an ESP32 wireless monitor with an LM35 sensor, LM324 op-amp IC, custom 3D-printed CAD enclosure, and Blynk readout—verified against a reference thermometer.</p>
                     <div class="spec-pills">
                         <span class="spec-pill">ESP32</span>
                         <span class="spec-pill">LM35 + LM324</span>
+                        <span class="spec-pill">3D-Printed Enclosure</span>
                         <span class="spec-pill">Blynk IoT</span>
                     </div>
                 </div>
@@ -238,6 +263,23 @@
     <footer>
         <p>&copy; 2026–2027 Billy Ubil &middot; Campus photos: UTM brand stock photos (brand.utm.my)</p>
     </footer>
+
+    <!-- PHOTO LIGHTBOX MODAL -->
+    <div id="photo-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Project photo viewer" hidden>
+        <div class="lightbox-backdrop"></div>
+        <div class="lightbox-panel">
+            <div class="lightbox-topbar">
+                <span id="lightbox-meta" class="lightbox-meta"></span>
+                <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close photo viewer">&times;</button>
+            </div>
+            <div class="lightbox-stage">
+                <button type="button" id="lightbox-prev" class="lightbox-nav" aria-label="Previous photo">&#8249;</button>
+                <img id="lightbox-img" src="" alt="" />
+                <button type="button" id="lightbox-next" class="lightbox-nav" aria-label="Next photo">&#8250;</button>
+            </div>
+            <p id="lightbox-caption" class="lightbox-caption"></p>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>
