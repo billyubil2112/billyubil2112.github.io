@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pump &amp; Valve Field Documentation Log | Billy Ubil</title>
+    <meta name="description" content="Field maintenance photo log documenting centrifugal pump alignment, 32 mm mechanical seal service, flexible tyre coupling replacement, and process pipeline valves at Borneo Samudera Palm Oil Mill." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='0' fill='%230A192F'/%3E%3Ctext x='50' y='72' font-family='Arial,Helvetica,sans-serif' font-size='56' font-weight='700' text-anchor='middle' fill='%23FFFFFF'%3EBU%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --bg-main: #0B0E14;
+            --bg-card: #11151D;
+            --bg-card-hover: #161C28;
+            --text-primary: #E6E9EF;
+            --text-secondary: #8B93A7;
+            --accent: #7EA6D4;
+            --accent-hover: #5F8CC0;
+            --accent-soft: rgba(126, 166, 212, 0.08);
+            --border: #1C2430;
+            --font-body: 'Inter', system-ui, sans-serif;
+            --font-heading: 'Space Grotesk', system-ui, sans-serif;
+            --font-mono: 'Space Mono', monospace;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-main);
+            background-image:
+                linear-gradient(rgba(126, 166, 212, 0.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(126, 166, 212, 0.045) 1px, transparent 1px),
+                radial-gradient(900px 500px at 85% -10%, rgba(126, 166, 212, 0.07), transparent 60%);
+            background-size: 44px 44px, 44px 44px, auto;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+        a { color: inherit; text-decoration: none; }
+        h1, h2, h3, h4 { color: #ffffff; font-family: var(--font-heading); letter-spacing: -0.02em; }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 5%;
+            background: rgba(11, 14, 20, 0.94);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+        .logo { font-family: var(--font-heading); font-size: 22px; font-weight: 700; color: var(--accent); }
+        .back-link {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            letter-spacing: 0.06em;
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            padding: 8px 14px;
+            transition: border-color 0.2s, color 0.2s;
+        }
+        .back-link:hover { border-color: var(--accent); color: var(--accent); }
+
+        .container { max-width: 1140px; margin: 0 auto; padding: 56px 5% 80px; }
+
+        .eyebrow {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+        .page-header h1 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 14px; }
+        .page-subtitle { max-width: 760px; color: var(--text-secondary); font-size: 1rem; margin-bottom: 24px; }
+
+        .role-note {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent);
+            padding: 16px 20px;
+            font-size: 0.9rem;
+            color: #C7D0DF;
+            margin-bottom: 32px;
+        }
+        .role-note strong { color: #ffffff; font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 4px; }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 34px;
+        }
+        .filter-btn {
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+            padding: 9px 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .filter-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+        .filter-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #0B0E14;
+            font-weight: 700;
+        }
+
+        .log-list { display: flex; flex-direction: column; gap: 36px; }
+
+        .log-entry {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-top: 2px solid var(--accent);
+            padding: 28px;
+        }
+        .log-entry[hidden] { display: none; }
+
+        .log-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        .log-code {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+        .log-loc {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+        }
+        .log-entry h2 { font-size: 1.45rem; margin-bottom: 18px; }
+
+        .photo-strip {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+        .photo-tile {
+            position: relative;
+            aspect-ratio: 4 / 5;
+            overflow: hidden;
+            background: #070A0F;
+            border: 1px solid var(--border);
+            cursor: zoom-in;
+        }
+        .photo-tile img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        .photo-tile:hover img { transform: scale(1.04); }
+        .tile-fade {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 58%, rgba(11, 14, 20, 0.92) 100%);
+            pointer-events: none;
+        }
+        .tile-tag {
+            position: absolute;
+            left: 8px;
+            right: 8px;
+            bottom: 8px;
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            color: #E6E9EF;
+            line-height: 1.3;
+        }
+
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+        }
+        .note-box {
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            padding: 15px 16px;
+        }
+        .note-label {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+        .note-box p { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.55; }
+
+        /* Lightbox */
+        .lightbox[hidden] { display: none; }
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .lightbox-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(7, 9, 14, 0.92);
+            backdrop-filter: blur(6px);
+        }
+        .lightbox-panel {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 920px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+        .lightbox-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            color: var(--accent);
+            text-transform: uppercase;
+        }
+        .lightbox-close {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            width: 32px;
+            height: 32px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+        .lightbox-close:hover { border-color: var(--accent); color: var(--accent); }
+        .lightbox-stage {
+            position: relative;
+            background: #070A0F;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 300px;
+            max-height: 74vh;
+            padding: 12px 48px;
+        }
+        .lightbox-stage img {
+            max-width: 100%;
+            max-height: 70vh;
+            object-fit: contain;
+            display: block;
+        }
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 38px;
+            height: 48px;
+            border: 1px solid var(--border);
+            background: rgba(11, 14, 20, 0.85);
+            color: #ffffff;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        .lightbox-nav:hover { border-color: var(--accent); color: var(--accent); }
+        #lb-prev { left: 8px; }
+        #lb-next { right: 8px; }
+        .lightbox-caption {
+            padding: 14px 18px;
+            border-top: 1px solid var(--border);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 28px 5%;
+            border-top: 1px solid var(--border);
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 900px) {
+            .photo-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .notes-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 520px) {
+            .log-entry { padding: 18px; }
+            .photo-strip { gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="../" class="logo">BU.</a>
+        <a href="../#projects" class="back-link">&larr; Back to Portfolio</a>
+    </nav>
+
+    <main class="container">
+        <header class="page-header">
+            <div class="eyebrow">02B / Field Documentation Log</div>
+            <h1>Pump, Coupling &amp; Valve Service Log</h1>
+            <p class="page-subtitle">Visual maintenance records across centrifugal transfer pumps, mechanical seal replacements, flexible tyre couplings, and process pipeline valves—click any photo to inspect full size.</p>
+        </header>
+
+        <div class="role-note">
+            <strong>Scope &amp; Role Transparency</strong>
+            These records were documented during my Mechanical Technician internship at Borneo Samudera Sdn Bhd (Kota Marudu, Sabah &middot; 2023). Senior technicians led heavy mechanical repairs; my role was assisting the crew (including pump leveling/alignment checks and parts staging) and capturing before, during, and after maintenance photos for job documentation.
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter maintenance entries">
+            <button type="button" class="filter-btn active" data-filter="all">All Jobs (4)</button>
+            <button type="button" class="filter-btn" data-filter="tank-pump">Transfer Pump &amp; Alignment</button>
+            <button type="button" class="filter-btn" data-filter="mech-seal">32 mm Mechanical Seal</button>
+            <button type="button" class="filter-btn" data-filter="coupling">Tyre Coupling</button>
+            <button type="button" class="filter-btn" data-filter="valves">Valves &amp; Piping</button>
+        </div>
+
+        <div class="log-list">
+
+            <!-- ENTRY 1 -->
+            <article class="log-entry" data-category="tank-pump">
+                <div class="log-top">
+                    <span class="log-code">LOG 01 / TRANSFER PUMP &amp; ALIGNMENT</span>
+                    <span class="log-loc">Borneo Samudera &middot; Kota Marudu, Sabah &middot; 2023</span>
+                </div>
+                <h2>Storage Tank Centrifugal Pump — Motor Swap &amp; Leveling</h2>
+                <div class="photo-strip">
+                    <div class="photo-tile" data-group="tank-pump" data-index="0">
+                        <img src="photos/tank-pump-coupled.jpg" alt="End-suction centrifugal pump coupled to motor on steel baseplate" loading="lazy" />
+                        <div class="tile-fade"></div>
+                        <span class="tile-tag">1. Pump &amp; motor on skid</span>
+                    </div>
+                    <div class="photo-tile" data-group="tank-pump" data-index="1">
+                        <img src="photos/tank-pump-alignment.jpg" alt="Technicians aligning motor on blue steel baseplate" loading="lazy" />
+                        <div class="tile-fade"></div>
+                        <span class="tile-tag">2. Motor leveling &amp; fit-up</span>
+                    </div>
+                    <div class="photo-tile" data-group="tank-pump" data-index="2">
+                        <img src="photos/tank-pump-installed.jpg" alt="Completed centrifugal transfer pump with motor guard cover" loading="lazy" />
+                        <div class="tile-fade"></div>
+                        <span class="tile-tag">3. Guard &amp; cover fitted</span>
+                    </div>
+                    <div class="photo-tile" data-group="tank-pump" data-index="3">
+                        <img src="photos/tank-pump-new-motor.jpg" alt="Replacement electric motor installed under weather hood" loading="lazy" />
+                        <div class="tile-fade"></div>
+                        <span class="tile-tag">4. Replacement motor live</span>
+                    </div>
+                </div>
+                <div class="notes-grid">
+                    <div class="note-box">
+                        <div class="note-label">Equipment</div>
+                        <p>Horizontal end-suction centrifugal transfer pump coupled to an AC induction motor on a fabricated steel skid beside an outdoor storage tank.</p>
+                    </div>
+                    <div class="note-box">
+                        <div class="note-label">Service / Why It Matters</div>
+                        <p>Motor replacement and baseplate leveling/shaft alignment check. Proper leveling prevents soft foot, excessive vibration, coupling fatigue, and premature bearing or seal wear.</p>
+                    </div>
+                    <div class="note-box">
+                        <div class="note-label">My Role &amp; Observation</div>
+                        <p>Assisted technicians during motor positioning and baseplate leveling checks, and documented the unit condition before, during, and after protective cover reinstallation.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ENTRY 2 -->
+            <article class="log-entry" data-category="mech-seal">
+                <div class="log-top">
+                    <span class="log-code">LOG 02 / WORKSHOP SEAL SERVICE</span>
+                    <span class="log-loc">Borneo Samudera &middot; Kota Marudu, Sabah &middot; 2023</span>
+                </div>
+                <h2>Centrifugal Pump Teardown — 32 mm Mechanical Seal Replacement</h2>
+                <div class="photo-strip">
+                    <div class="photo-tile" data-group="mech-seal" data-index="0">
+                        <img src="photos/seal-32mm-box.jpg" alt="32 mm replacement mechanical seal box" loading="lazy" />
+                        <div class="tile-fade"></div>
+                        <span class="tile-tag">1. New 32 mm seal kit</span>
+                    </div>
+                    <div class="photo-tile" data-group="mech-seal" data-index="1">
+                        <img src="photos/seal-impeller-check.jpg" alt="Inspecting centrifugal pump impeller and shaft assembly" loading="lazy" />
+                        <div class="tile-fade"></div>
+                        <span class="tile-tag">2. Impeller &amp; shaft check</span>
+                    </div>
+                    <div class="photo-tile" data-group="mech-seal" data-index="2">
+                        <img src="photos/seal-bearing-housing.jpg" alt="Disassembled blue centrifugal pump bearing housing" loading="lazy" />
+                        <div class="tile-fade"></div>
+                        <span class="tile-tag">3. Bearing housing frame</span>
+                    </div>
+                    <div class="photo-tile" data-group="mech-seal" data-index="3">
+                        <img src="photos/seal-removed-worn.jpg" alt="Worn mechanical seal housing removed on concrete plinth" loading="lazy" />
+                        <div class="tile-fade"></div>
+                        <span class="tile-tag">4. Removed worn seal</span>
+                    </div>
+                </div>
+                <div class="notes-grid">
+                    <div class="note-box">
+                        <div class="note-label">Equipment</div>
+                        <p>Back-pull-out centrifugal pump rotating assembly (impeller, shaft, bearing bracket, and 32 mm mechanical seal).</p>
+                    </div>
+                    <div class="note-box">
+                        <div class="note-label">Service / Why It Matters</div>
+                        <p>Mechanical seals prevent process fluid from leaking along the rotating shaft. Once worn or damaged, pulling the rotating frame to the workshop allows clean inspection and replacement.</p>
+                    </div>
+                    <div class="note-box">
+                        <div class="note-label">My Role &amp; Observation</div>
+                        <p>Assisted with parts handling and workshop documentation—recording the removed seal condition, impeller/shaft inspection, and replacement 32 mm seal specification.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ENTRY 3 -->
+            <article class="log-entry" data-category="coupling">
+                <div class="log-top">
+                    <span class="log-code">LOG 03 / FLEXIBLE COUPLING SERVICE</span>
+                    <span class="log-loc">Borneo Samudera &middot; Kota Marudu, Sabah &middot; 2023</span>
+                </div>
+                <h2>Process Floor Pump — Flexible Tyre Coupling Replacement</h2>
+                <div class="photo-strip">
+                    <div class="photo-tile" data-group="coupling" data-index="0">
+                        <img src="photos/coupling-tyre-element.jpg" alt="Flexible rubber tyre coupling element close-up" loading="lazy" />
+                        <div class="tile-fade"></div>
+                        <span class="tile-tag">1. Rubber tyre coupling</span>
+                    </div>
+                    <div class="photo-tile" data-group="coupling" data-index="1">
+                        <img src="photos/coupling-shaft-leak.jpg" alt="Inspecting leaking pump shaft seal during disassembly" loading="lazy" />
+                        <div class="tile-fade"></div>
+                        <span class="tile-tag">2. Emulsified oil / seal check</span>
+                    </div>
+                    <div class="photo-tile" data-group="coupling" data-index="2">
+                        <img src="photos/coupling-tyre-installed.jpg" alt="Freshly fitted flexible tyre coupling between motor and pump" loading="lazy" />
+                        <div class="tile-fade"></div>
+                        <span class="tile-tag">3. Coupling fitted on shaft</span>
+                    </div>
+                    <div class="photo-tile" data-group="coupling" data-index="3">
+                        <img src="photos/coupling-unit-complete.jpg" alt="Reassembled process pump unit on tiled floor" loading="lazy" />
+                        <div class="tile-fade"></div>
+                        <span class="tile-tag">4. Reassembled unit</span>
+                    </div>
+                </div>
+                <div class="notes-grid">
+                    <div class="note-box">
+                        <div class="note-label">Equipment</div>
+                        <p>Horizontal process centrifugal pump and electric motor linked by an elastomeric flexible tyre coupling on a concrete plinth.</p>
+                    </div>
+                    <div class="note-box">
+                        <div class="note-label">Service / Why It Matters</div>
+                        <p>Flexible tyre couplings transmit drive torque while absorbing minor shaft misalignment and start-up shock. Worn couplings or poor leveling accelerate seal leakage and vibration.</p>
+                    </div>
+                    <div class="note-box">
+                        <div class="note-label">My Role &amp; Observation</div>
+                        <p>Observed coupling removal, shaft seal leakage inspection, and re-alignment; captured step-by-step service photos from disassembly through completed installation.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ENTRY 4 -->
+            <article class="log-entry" data-category="valves">
+                <div class="log-top">
+                    <span class="log-code">LOG 04 / PROCESS VALVES &amp; PIPING</span>
+                    <span class="log-loc">Borneo Samudera &middot; Kota Marudu, Sabah &middot; 2023</span>
+                </div>
+                <h2>Pneumatic Butterfly Valve &amp; Flanged Pump Piping Inspection</h2>
+                <div class="photo-strip">
+                    <div class="photo-tile" data-group="valves" data-index="0">
+                        <img src="photos/valve-pneumatic-butterfly.jpg" alt="Overhead pneumatic-actuated butterfly valve on mill pipeline" loading="lazy" />
+                        <div class="tile-fade"></div>
+                        <span class="tile-tag">1. Pneumatic butterfly valve</span>
+                    </div>
+                    <div class="photo-tile" data-group="valves" data-index="1">
+                        <img src="photos/valve-butterfly-disc.jpg" alt="Internal circular disc and elastomer seat of removed butterfly valve" loading="lazy" />
+                        <div class="tile-fade"></div>
+                        <span class="tile-tag">2. Internal disc &amp; seat</span>
+                    </div>
+                    <div class="photo-tile" data-group="valves" data-index="2">
+                        <img src="photos/valve-flanged-body.jpg" alt="Removed flanged cast-iron industrial valve body" loading="lazy" />
+                        <div class="tile-fade"></div>
+                        <span class="tile-tag">3. Removed flanged valve</span>
+                    </div>
+                    <div class="photo-tile" data-group="valves" data-index="3">
+                        <img src="photos/piping-centrifugal-bay.jpg" alt="Centrifugal pump with bolted suction and discharge pipe flanges" loading="lazy" />
+                        <div class="tile-fade"></div>
+                        <span class="tile-tag">4. Flanged pump piping</span>
+                    </div>
+                </div>
+                <div class="notes-grid">
+                    <div class="note-box">
+                        <div class="note-label">Equipment</div>
+                        <p>Pneumatic rack-and-pinion actuated butterfly valve, flanged cast-iron isolation valves, and flanged centrifugal pump suction/discharge headers.</p>
+                    </div>
+                    <div class="note-box">
+                        <div class="note-label">Service / Why It Matters</div>
+                        <p>In heavy palm-oil and effluent pipelines, solids buildup or elastomer seat wear stops valves from shutting tight—requiring flange unbolting, internal disc/seat inspection, or valve renewal.</p>
+                    </div>
+                    <div class="note-box">
+                        <div class="note-label">My Role &amp; Observation</div>
+                        <p>Documented valve installation points, internal disc/seat condition after removal, and flanged piping connections for routine plant maintenance records.</p>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026–2027 Billy Ubil &middot; Borneo Samudera Internship Field Documentation (2023)</p>
+    </footer>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Maintenance photo viewer" hidden>
+        <div class="lightbox-backdrop"></div>
+        <div class="lightbox-panel">
+            <div class="lightbox-topbar">
+                <span id="lb-meta"></span>
+                <button type="button" id="lb-close" class="lightbox-close" aria-label="Close">&times;</button>
+            </div>
+            <div class="lightbox-stage">
+                <button type="button" id="lb-prev" class="lightbox-nav" aria-label="Previous photo">&#8249;</button>
+                <img id="lb-img" src="" alt="" />
+                <button type="button" id="lb-next" class="lightbox-nav" aria-label="Next photo">&#8250;</button>
+            </div>
+            <p id="lb-caption" class="lightbox-caption"></p>
+        </div>
+    </div>
+
+    <script>
+        const photoGroups = {
+            "tank-pump": {
+                title: "LOG 01 / Transfer Pump & Alignment",
+                items: [
+                    { src: "photos/tank-pump-coupled.jpg", cap: "Horizontal end-suction centrifugal transfer pump coupled to electric motor on fabricated steel baseplate." },
+                    { src: "photos/tank-pump-alignment.jpg", cap: "Technicians positioning and leveling the drive motor on the blue skid to ensure proper shaft alignment." },
+                    { src: "photos/tank-pump-installed.jpg", cap: "Completed transfer pump installation with flanged vertical discharge riser and protective weather cover." },
+                    { src: "photos/tank-pump-new-motor.jpg", cap: "Replacement blue induction motor mounted and protected under the steel weather hood." }
+                ]
+            },
+            "mech-seal": {
+                title: "LOG 02 / 32 mm Mechanical Seal Service",
+                items: [
+                    { src: "photos/seal-32mm-box.jpg", cap: "Replacement 32 mm mechanical seal kit staged for centrifugal pump workshop reassembly." },
+                    { src: "photos/seal-impeller-check.jpg", cap: "Close-up inspection of the removed centrifugal pump impeller and shaft assembly." },
+                    { src: "photos/seal-bearing-housing.jpg", cap: "Disassembled blue centrifugal pump bearing bracket and shaft housing in the workshop." },
+                    { src: "photos/seal-removed-worn.jpg", cap: "Worn mechanical seal gland housing removed from the pump during servicing." }
+                ]
+            },
+            "coupling": {
+                title: "LOG 03 / Flexible Tyre Coupling Service",
+                items: [
+                    { src: "photos/coupling-tyre-element.jpg", cap: "Flexible rubber tyre coupling element used to transmit motor torque and absorb minor shaft misalignment." },
+                    { src: "photos/coupling-shaft-leak.jpg", cap: "Draining water-contaminated (emulsified) oil and inspecting the shaft seal assembly during teardown." },
+                    { src: "photos/coupling-tyre-installed.jpg", cap: "Newly installed flexible tyre coupling connecting the electric motor and centrifugal pump shafts." },
+                    { src: "photos/coupling-unit-complete.jpg", cap: "Reassembled process floor pump unit ready for operational check." }
+                ]
+            },
+            "valves": {
+                title: "LOG 04 / Process Pipeline Valves & Piping",
+                items: [
+                    { src: "photos/valve-pneumatic-butterfly.jpg", cap: "Overhead pneumatic-actuated butterfly valve mounted between pipeline flanges." },
+                    { src: "photos/valve-butterfly-disc.jpg", cap: "Internal bore view of a removed butterfly valve showing the circular disc and elastomer seat." },
+                    { src: "photos/valve-flanged-body.jpg", cap: "Removed flanged cast-iron industrial valve body staged for inspection/replacement." },
+                    { src: "photos/piping-centrifugal-bay.jpg", cap: "Indoor centrifugal pump bay showing bolted suction/discharge flanges and steel skid mounting." }
+                ]
+            }
+        };
+
+        // Filter tabs
+        document.querySelectorAll('.filter-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+                document.querySelectorAll('.log-entry').forEach((entry) => {
+                    entry.hidden = (filter !== 'all' && entry.dataset.category !== filter);
+                });
+            });
+        });
+
+        // Lightbox
+        const lb = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lb-img');
+        const lbMeta = document.getElementById('lb-meta');
+        const lbCap = document.getElementById('lb-caption');
+        let curGroup = null, curIdx = 0;
+
+        function renderLb() {
+            const g = photoGroups[curGroup];
+            const item = g.items[curIdx];
+            lbImg.src = item.src;
+            lbImg.alt = item.cap;
+            lbMeta.textContent = `${g.title} · ${curIdx + 1} / ${g.items.length}`;
+            lbCap.textContent = item.cap;
+        }
+        function closeLb() { lb.hidden = true; document.body.style.overflow = ''; }
+
+        document.querySelectorAll('.photo-tile').forEach((tile) => {
+            tile.addEventListener('click', () => {
+                curGroup = tile.dataset.group;
+                curIdx = Number(tile.dataset.index);
+                renderLb();
+                lb.hidden = false;
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        document.getElementById('lb-close').addEventListener('click', closeLb);
+        lb.querySelector('.lightbox-backdrop').addEventListener('click', closeLb);
+        document.getElementById('lb-prev').addEventListener('click', () => {
+            const len = photoGroups[curGroup].items.length;
+            curIdx = (curIdx - 1 + len) % len;
+            renderLb();
+        });
+        document.getElementById('lb-next').addEventListener('click', () => {
+            const len = photoGroups[curGroup].items.length;
+            curIdx = (curIdx + 1) % len;
+            renderLb();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (lb.hidden) return;
+            if (e.key === 'Escape') closeLb();
+            if (e.key === 'ArrowLeft') document.getElementById('lb-prev').click();
+            if (e.key === 'ArrowRight') document.getElementById('lb-next').click();
+        });
+    </script>
+</body>
+</html>
