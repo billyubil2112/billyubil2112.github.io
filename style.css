@@ -350,6 +350,71 @@ body.scrolled .hero-photo { opacity: 0; }
     height: 100%;
     object-fit: cover;
     display: block;
+    transition: transform 0.35s ease;
+}
+.card-gallery { cursor: zoom-in; }
+.card-gallery:hover img { transform: scale(1.03); }
+.photo-count {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 3;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    background: rgba(11, 14, 20, 0.84);
+    border: 1px solid #2A3649;
+    padding: 3px 8px;
+}
+.photo-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    width: 32px;
+    height: 36px;
+    border: 1px solid rgba(230, 233, 239, 0.25);
+    background: rgba(11, 14, 20, 0.78);
+    color: #ffffff;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, border-color 0.2s;
+}
+.photo-nav:hover {
+    background: rgba(126, 166, 212, 0.9);
+    border-color: var(--accent);
+    color: #0B0E14;
+}
+.photo-prev { left: 10px; }
+.photo-next { right: 10px; }
+.photo-caption-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: #D9E2EF;
+}
+.photo-caption {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.photo-zoom-hint {
+    flex-shrink: 0;
+    color: var(--accent);
 }
 .card-photo-solar {
     background:
@@ -369,7 +434,7 @@ body.scrolled .hero-photo { opacity: 0; }
 .photo-fade {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(11, 14, 20, 0.08) 0%, rgba(17, 21, 29, 0.25) 55%, #11151D 100%);
+    background: linear-gradient(180deg, rgba(11, 14, 20, 0.05) 0%, rgba(17, 21, 29, 0.12) 55%, rgba(17, 21, 29, 0.92) 100%);
     pointer-events: none;
 }
 .photo-index {
@@ -561,6 +626,95 @@ footer { text-align: center; padding: 30px; border-top: 1px solid var(--border);
     /* Extra tight spacing for very narrow screens */
     .hero-buttons { gap: 6px; }
     .btn { padding: 8px 10px; font-size: 0.75rem; }
+}
+
+/* Photo Lightbox */
+.lightbox[hidden] { display: none; }
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.lightbox-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(7, 9, 14, 0.9);
+    backdrop-filter: blur(6px);
+}
+.lightbox-panel {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 960px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+}
+.lightbox-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.lightbox-close {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    width: 32px;
+    height: 32px;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+.lightbox-close:hover { border-color: var(--accent); color: var(--accent); }
+.lightbox-stage {
+    position: relative;
+    background: #070A0F;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    max-height: 72vh;
+    padding: 12px 48px;
+}
+.lightbox-stage img {
+    max-width: 100%;
+    max-height: 68vh;
+    object-fit: contain;
+    display: block;
+}
+.lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38px;
+    height: 48px;
+    border: 1px solid var(--border);
+    background: rgba(11, 14, 20, 0.85);
+    color: #ffffff;
+    font-size: 24px;
+    cursor: pointer;
+}
+.lightbox-nav:hover { border-color: var(--accent); color: var(--accent); }
+#lightbox-prev { left: 8px; }
+#lightbox-next { right: 8px; }
+.lightbox-caption {
+    padding: 14px 18px;
+    border-top: 1px solid var(--border);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    text-align: center;
 }
 
 /* Animations */
