@@ -107,6 +107,36 @@ document.addEventListener("DOMContentLoaded", () => {
                     caption: "Replacement stirring arms, expeller blades, and high-tensile clamping bolts staged on the press deck for digester vessel overhaul."
                 }
             ]
+        },
+        iot: {
+            label: "03 / IoT Temperature Monitor (ESP32)",
+            items: [
+                {
+                    src: "photos/iot-esp32-circuit.jpg",
+                    short: "ESP32 + LM324 breadboard circuit",
+                    caption: "Powered ESP32 microcontroller wired to the LM35 temperature sensor and LM324 operational amplifier IC on the test breadboard."
+                },
+                {
+                    src: "photos/iot-enclosure-cad.jpg",
+                    short: "Custom 3D CAD enclosure design",
+                    caption: "3D CAD model of the compartmentalized prototype housing with dedicated breadboard bay, ESP32 slot, alignment pins, and USB-C cutout."
+                },
+                {
+                    src: "photos/iot-3d-print.jpg",
+                    short: "3D printing enclosure on Creality",
+                    caption: "Fabricating the custom enclosure on a Creality FDM 3D printer from the CAD model."
+                },
+                {
+                    src: "photos/iot-bench-test.jpg",
+                    short: "Lab verification vs. reference thermometer",
+                    caption: "UTM bench testing: checking circuit continuity and verifying sensor readings against a digital reference thermometer."
+                },
+                {
+                    src: "photos/iot-final-enclosure.jpg",
+                    short: "Assembled 3D-printed prototype unit",
+                    caption: "Final assembled 3D-printed enclosure with routed external temperature probe and USB-C power port."
+                }
+            ]
         }
     };
 
